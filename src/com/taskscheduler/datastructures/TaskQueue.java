@@ -36,9 +36,16 @@ public class TaskQueue {
         size++;
     }
 
-    public Task dequeue(){
-        if(isEmpty()) return null;
-        return head.data;
+    public Task dequeue() {
+        if (isEmpty()) {
+            System.out.println("Queue is empty.");
+            return null;
+        }
+        Task data = head.data;
+        head = head.next;
+        if (head == null) tail = null;
+        size--;
+        return data;
     }
 
     public boolean isEmpty(){

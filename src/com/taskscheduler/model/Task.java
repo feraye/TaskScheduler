@@ -36,6 +36,9 @@ public class Task {
         return completed;
     }
 
+    public void reopen() {
+        this.completed = false;
+    }
     @Override
     public String toString(){
         return "["+id+"]"+name+"|"+priority+"|"+(completed?"DONE":"PENDING");
