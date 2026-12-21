@@ -6,7 +6,6 @@ public class TaskList {
     private Node head;
     private int size;
 
-
     private static class Node{
         Task data;
         Node next;
@@ -33,11 +32,9 @@ public class TaskList {
                 current=current.next;
             }
             current.next=newNode;
-
         }
         size++;
     }
-
 
     public void printAll(){
         if(head==null){

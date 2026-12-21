@@ -24,6 +24,10 @@ public class Main {
                 case "1" -> {
                     System.out.print("Task name: ");
                     String name = scanner.nextLine().trim();
+                    if (name.isEmpty()) {
+                        System.out.println("Task name cannot be empty.");
+                        break;
+                    }
                     System.out.print("Priority (HIGH/MEDIUM/LOW): ");
                     String p = scanner.nextLine().trim().toUpperCase();
                     try {

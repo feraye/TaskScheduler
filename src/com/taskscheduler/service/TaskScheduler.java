@@ -38,18 +38,18 @@ public class TaskScheduler {
     public void undoLast(){
         Task task=completedTasks.pop();
         if(task==null){
-            System.out.println("Nothing to undo");
+            System.out.println("Nothing to undo.");
             return;
         }
         task.reopen();
-        pendingTasks.enqueue(task);
+        pendingTasks.enqueueFirst(task); // back to the front: it is the next task again
         System.out.println("Undo: " + task.getName() + " moved back to pending.");
     }
 
     public void printPending(){
-        System.out.println("Pending tasks:");
+        System.out.println("--- Pending Tasks ---");
         if(pendingTasks.isEmpty()){
-            System.out.println("No pending tasks");
+            System.out.println("No pending tasks.");
             return;
         }
         TaskQueue temp=new TaskQueue();
@@ -85,7 +85,7 @@ public class TaskScheduler {
     }
 
     public void printAll(){
-        System.out.println("All tasks:");
+        System.out.println("--- All Tasks ---");
         allTasks.printAll();
     }
 }

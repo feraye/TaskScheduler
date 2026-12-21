@@ -13,7 +13,6 @@ public class Task {
         this.name=name;
         this.priority=priority;
         this.completed=false;
-
     }
 
     public void complete(){
@@ -39,8 +38,9 @@ public class Task {
     public void reopen() {
         this.completed = false;
     }
+
     @Override
     public String toString(){
-        return "["+id+"]"+name+"|"+priority+"|"+(completed?"DONE":"PENDING");
+        return "[" + id + "] " + name + " | " + priority + " | " + (completed ? "DONE" : "PENDING");
     }
 }

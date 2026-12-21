@@ -1,4 +1,5 @@
 package com.taskscheduler.datastructures;
+
 import com.taskscheduler.model.Task;
 
 public class TaskQueue {
@@ -16,7 +17,6 @@ public class TaskQueue {
         }
     }
 
-
     public TaskQueue(){
         this.head=null;
         this.tail=null;
@@ -31,6 +31,17 @@ public class TaskQueue {
         }
         else{
             tail.next=newNode;
+            tail=newNode;
+        }
+        size++;
+    }
+
+    // Puts a task at the front of the queue (used by undo)
+    public void enqueueFirst(Task task){
+        Node newNode=new Node(task);
+        newNode.next=head;
+        head=newNode;
+        if(tail==null){
             tail=newNode;
         }
         size++;
